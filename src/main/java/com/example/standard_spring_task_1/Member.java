@@ -13,5 +13,4 @@ public class Member {
     private Long id;
 
     private String name;
-    // 주소 등 필요한 필드 추가
 }

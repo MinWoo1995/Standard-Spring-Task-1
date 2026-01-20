@@ -10,7 +10,7 @@ import java.util.List;
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE) // 확장성을 고려한 상속 구조
 @DiscriminatorColumn(name = "dtype")
 public class Item {
-    @Id @GeneratedValue
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "item_id")
     private Long id;
 
@@ -18,6 +18,6 @@ public class Item {
     private int price;
     private int stockQuantity;
 
-    @ManyToMany(mappedBy = "items") // 카테고리 정책: 여러 카테고리에 속함
+    @OneToMany(mappedBy = "items") // 카테고리 정책: 여러 카테고리에 속함
     private List<Category> categories = new ArrayList<>();
 }
